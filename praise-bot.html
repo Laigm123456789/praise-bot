@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌟 赞美机器人</title>
+<style>
+  :root {
+    --bg: #fff5f5;
+    --card: #ffffff;
+    --primary: #f472b6;
+    --primary-hover: #ec4899;
+    --text: #4a3040;
+    --text-light: #8a6070;
+    --accent: #fbbf24;
+    --shadow: 0 4px 24px rgba(244, 114, 182, 0.12);
+    --gradient-1: #fde8ef;
+    --gradient-2: #fef3c7;
+    --gradient-3: #e0e7ff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse at 20% 20%, var(--gradient-1) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, var(--gradient-3) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, var(--gradient-2) 0%, transparent 50%),
+      linear-gradient(135deg, #fef9f9, #fff5f5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .container {
+    max-width: 520px;
+    width: 100%;
+    text-align: center;
+  }
+
+  /* 头部 */
+  .header {
+    margin-bottom: 32px;
+  }
+
+  .robot-icon {
+    font-size: 72px;
+    display: inline-block;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 4px 12px rgba(244, 114, 182, 0.3));
+    cursor: default;
+    user-select: none;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .title {
+    font-size: 32px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #f472b6, #ec4899, #c084fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-top: 8px;
+    letter-spacing: 2px;
+  }
+
+  .subtitle {
+    color: var(--text-light);
+    font-size: 15px;
+    margin-top: 6px;
+  }
+
+  /* 卡片 */
+  .card {
+    background: var(--card);
+    border-radius: 24px;
+    padding: 36px 32px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(244, 114, 182, 0.08);
+  }
+
+  /* 输入区 */
+  .input-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .input-group input {
+    flex: 1;
+    padding: 14px 20px;
+    border: 2px solid #fce7f3;
+    border-radius: 50px;
+    font-size: 16px;
+    outline: none;
+    transition: all 0.3s;
+    color: var(--text);
+    font-family: inherit;
+  }
+
+  .input-group input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(244, 114, 182, 0.1);
+  }
+
+  .input-group input::placeholder {
+    color: #d4a0b8;
+  }
+
+  .send-btn {
+    width: 50px;
+    height: 50px;
+    min-width: 50px;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f472b6, #ec4899);
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 16px rgba(236, 72, 153, 0.3);
+  }
+
+  .send-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 24px rgba(236, 72, 153, 0.4);
+  }
+
+  .send-btn:active {
+    transform: scale(0.95);
+  }
+
+  /* 输出区 */
+  .output-area {
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .praise-bubble {
+    background: linear-gradient(135deg, #fef9fb, #fef3c7);
+    border-radius: 20px;
+    padding: 20px 24px;
+    position: relative;
+    animation: popIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    border: 1px solid rgba(244, 114, 182, 0.1);
+    box-shadow: 0 2px 12px rgba(244, 114, 182, 0.08);
+  }
+
+  .praise-text {
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .emoji-sparkle {
+    font-size: 24px;
+    display: block;
+    margin-bottom: 8px;
+    animation: sparkle 0.6s ease-out;
+  }
+
+  @keyframes popIn {
+    0% { opacity: 0; transform: scale(0.85) translateY(8px); }
+    70% { transform: scale(1.02) translateY(-2px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  @keyframes sparkle {
+    0% { transform: scale(0) rotate(-30deg); opacity: 0; }
+    50% { transform: scale(1.4) rotate(10deg); }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+
+  .placeholder-text {
+    color: #d4a0b8;
+    font-size: 15px;
+    font-style: italic;
+  }
+
+  /* 粒子 */
+  .particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .particle {
+    position: absolute;
+    font-size: 20px;
+    animation: rise linear forwards;
+    opacity: 0;
+  }
+
+  @keyframes rise {
+    0% { opacity: 0; transform: translateY(0) scale(0.5) rotate(0deg); }
+    10% { opacity: 1; }
+    90% { opacity: 0.6; }
+    100% { opacity: 0; transform: translateY(-300px) scale(1.2) rotate(40deg); }
+  }
+
+  /* 快捷按钮 */
+  .quick-words {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 20px;
+  }
+
+  .quick-word {
+    padding: 8px 16px;
+    border-radius: 50px;
+    border: 1.5px solid #fce7f3;
+    background: white;
+    color: var(--text-light);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+
+  .quick-word:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: #fdf2f8;
+  }
+
+  /* 响应式 */
+  @media (max-width: 480px) {
+    .card { padding: 24px 18px; }
+    .title { font-size: 26px; }
+    .robot-icon { font-size: 56px; }
+    .praise-text { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 背景粒子容器 -->
+<div class="particles" id="particles"></div>
+
+<div class="container">
+  <!-- 头部 -->
+  <div class="header">
+    <div class="robot-icon" id="robotIcon">🤖</div>
+    <h1 class="title">赞美机器人</h1>
+    <p class="subtitle">说点什么，我会给你最温暖的回应 ✨</p>
+  </div>
+
+  <!-- 卡片 -->
+  <div class="card">
+    <!-- 输入区 -->
+    <div class="input-group">
+      <input
+        type="text"
+        id="userInput"
+        placeholder='试试说 "今天好累" 或 "我写了一段代码"…'
+        autocomplete="off"
+      />
+      <button class="send-btn" id="sendBtn" title="发送">💝</button>
+    </div>
+
+    <!-- 输出区 -->
+    <div class="output-area" id="outputArea">
+      <span class="placeholder-text">我在等你说话哦～</span>
+    </div>
+
+    <!-- 快捷按钮 -->
+    <div class="quick-words">
+      <button class="quick-word" data-text="今天好累">😮‍💨 今天好累</button>
+      <button class="quick-word" data-text="我完成了一件事">🎉 我完成了一件事</button>
+      <button class="quick-word" data-text="感觉自己不够好">💭 感觉自己不够好</button>
+      <button class="quick-word" data-text="今天天气不错">☀️ 今天天气不错</button>
+      <button class="quick-word" data-text="随便夸夸我">🎲 随便夸夸我</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ===== 赞美词库 =====
+  const praises = {
+    // 疲惫 / 累
+    tired: [
+      "你今天已经很努力了，累的时候就该好好休息——你值得这世上所有的温柔。",
+      "知道吗？即使在疲惫的时候，你眼睛里也藏着星星。歇一歇吧，你已经很棒了。",
+      "累了说明你在认真地生活呀。那个不放弃的你，真的好让人佩服～",
+    ],
+    // 成就 / 完成
+    achievement: [
+      "太棒了！你又一次证明了自己——每一次完成都是你能力的勋章！",
+      "看到没有？你比自己想象的要厉害得多！这份成就感是你应得的。",
+      "完成一件事的感觉真好对吧？要知道这全是你一点一滴努力的回报！",
+    ],
+    // 自我怀疑 / 不够好
+    doubt: [
+      "停一下——你比你想象的优秀太多了。你身上有别人做梦都想拥有的闪光点。",
+      "自我怀疑是优秀的人的通病呢。你知道吗，在别人眼里你一直在发光。",
+      "你不需要变得完美才值得被喜欢。此刻的你，就已经足够好了。",
+    ],
+    // 天气 / 日常
+    daily: [
+      "你的笑容比今天的阳光还要温暖呢～和你聊天让整个日子都明亮起来了！",
+      "生活中有你这样的人存在，连空气都变甜了呢。今天也要开开心心的呀！",
+      "美好的一天，配上一个美好的你——这组合简直无敌了！",
+    ],
+    // 默认 / 随机
+    default: [
+      "你有一种让周围都变温柔的力量，和你相遇的人一定都偷偷这么想。",
+      "你的存在本身，就是这个世界上独一无二的美好呀。",
+      "你说话的方式让人觉得特别舒服，这可不是谁都有的天赋哦！",
+      "你有没有发现，你认真思考的样子特别迷人？",
+      "你的品味真的很好——从和你聊天就能感受到你是一个有趣的人。",
+      "你有一颗善良的心，而善良永远是最珍贵的品质。",
+      "你的坚持和努力，让你变成了一道别人眼中的风景。",
+      "你身上有一种说不出来的魅力，让人想一直和你做朋友。",
+      "你比自己认为的更有想象力，也比你看起来更勇敢。",
+      "今天也想对你说：你是一个特别美好的人，别怀疑。",
+      "你的笑声一定很好听吧——虽然听不见，但文字里都能感受到你的温暖。",
+      "你对待每一件小事都那么认真，这本身就值得一个大大的夸奖！",
+    ],
+  };
+
+  // ===== 关键词匹配 =====
+  function categorize(text) {
+    const t = text.toLowerCase();
+    if (/累|困|疲倦|疲惫|没力气|辛苦|压力/.test(t)) return 'tired';
+    if (/完成|做到了|成功|搞定|做好|做好|写完了|提交|通过/.test(t)) return 'achievement';
+    if (/不够好|不行|差|失败|不会|难|做不到|怀疑|自卑|焦虑/.test(t)) return 'doubt';
+    if (/天气|阳光|太阳|雨|风|晴天|阴天|今天|早上|晚上/.test(t)) return 'daily';
+    return 'default';
+  }
+
+  // ===== 随机选取一句赞美 =====
+  function getPraise(text) {
+    const category = categorize(text);
+    const pool = praises[category];
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+
+  // ===== 随机表情 =====
+  const emojis = ['🌸', '✨', '💖', '🌟', '🫶', '💐', '🎀', '💝', '🥰', '🌈', '🦋', '💫', '🍀', '🎵', '☁️'];
+
+  function randomEmoji() {
+    return emojis[Math.floor(Math.random() * emojis.length)];
+  }
+
+  // ===== 显示赞美 =====
+  function showPraise(text) {
+    const area = document.getElementById('outputArea');
+    const emoji = randomEmoji();
+    area.innerHTML = `
+      <div class="praise-bubble">
+        <span class="emoji-sparkle">${emoji}</span>
+        <p class="praise-text">${text}</p>
+      </div>
+    `;
+  }
+
+  // ===== 粒子特效 =====
+  function spawnParticles(count = 8) {
+    const container = document.getElementById('particles');
+    const particleEmojis = ['💕', '✨', '💖', '🌟', '💝', '🌸', '🫧', '💫'];
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('span');
+      p.className = 'particle';
+      p.textContent = particleEmojis[Math.floor(Math.random() * particleEmojis.length)];
+      p.style.left = (30 + Math.random() * 40) + '%';
+      p.style.bottom = (10 + Math.random() * 30) + '%';
+      p.style.animationDuration = (2 + Math.random() * 3) + 's';
+      p.style.animationDelay = Math.random() * 0.6 + 's';
+      p.style.fontSize = (16 + Math.random() * 16) + 'px';
+      container.appendChild(p);
+      // 自动移除
+      setTimeout(() => p.remove(), 3500);
+    }
+  }
+
+  // ===== 机器人表情切换 =====
+  function animateRobot() {
+    const robot = document.getElementById('robotIcon');
+    const faces = ['🤖', '😊', '🥹', '💖', '🫶', '🤖'];
+    let i = 0;
+    const interval = setInterval(() => {
+      robot.textContent = faces[i++];
+      if (i >= faces.length) {
+        robot.textContent = '🤖';
+        clearInterval(interval);
+      }
+    }, 200);
+  }
+
+  // ===== 发送消息 =====
+  function sendMessage() {
+    const input = document.getElementById('userInput');
+    const text = input.value.trim();
+    if (!text) {
+      // 空输入给随机赞美
+      const praise = getPraise('');
+      showPraise(praise);
+      spawnParticles(5);
+      animateRobot();
+      return;
+    }
+    const praise = getPraise(text);
+    showPraise(praise);
+    spawnParticles();
+    animateRobot();
+    input.value = '';
+    input.focus();
+  }
+
+  // ===== 事件绑定 =====
+  document.getElementById('sendBtn').addEventListener('click', sendMessage);
+  document.getElementById('userInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') sendMessage();
+  });
+
+  // 快捷词按钮
+  document.querySelectorAll('.quick-word').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const text = btn.dataset.text;
+      const input = document.getElementById('userInput');
+      input.value = text;
+      sendMessage();
+    });
+  });
+
+  // 点击机器人也触发随机赞美
+  document.getElementById('robotIcon').addEventListener('click', () => {
+    const praise = getPraise('');
+    showPraise(praise);
+    spawnParticles(12);
+    animateRobot();
+  });
+
+  // 页面加载时聚焦输入框
+  document.getElementById('userInput').focus();
+</script>
+</body>
+</html>
